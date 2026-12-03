@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+vendor
+node_modules
+storage/logs/*
+storage/app/private/*
+storage/framework/*
+bootstrap/cache/*.php
+.phpunit.cache
+.phpunit.result.cache

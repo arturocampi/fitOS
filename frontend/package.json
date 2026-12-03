@@ -1,0 +1,6 @@
+{
+  "name": "fitos-frontend", "private": true, "type": "module",
+  "scripts": {"dev":"nuxt dev --host 0.0.0.0", "build":"nuxt build", "preview":"node .output/server/index.mjs", "postinstall":"nuxt prepare", "typecheck":"nuxt typecheck", "lint":"eslint .", "test":"vitest run", "test:e2e":"playwright test"},
+  "dependencies": {"nuxt":"3.21.11", "@nuxt/ui":"2.22.3", "echarts":"^6.0.0", "vue":"^3.5.0"},
+  "devDependencies": {"@nuxt/eslint":"^1.0.0", "eslint":"^9.0.0", "typescript":"^5.9.0", "vue-tsc":"^3.0.0", "@vue/test-utils":"^2.4.6", "@vitejs/plugin-vue":"^6.0.0", "vitest":"^3.2.0", "happy-dom":"^20.0.0", "@playwright/test":"^1.56.0"}
+}

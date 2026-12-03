@@ -1,0 +1,49 @@
+/* Dark mode keeps the existing values in main.css; light mode overrides semantic colors. */
+:root.light {
+  color-scheme: light;
+  --color-primary: #036b91;
+  --color-primary-light: #036b91;
+  --color-primary-soft: #035c7d;
+  --color-primary-surface: #e4f4fb;
+  --color-primary-surface-strong: #cdebf7;
+  --color-on-primary: #ffffff;
+  --panel-radius: 10px;
+  --app-bg: #f3f6fa;
+  --sidebar-bg: #ffffff;
+  --surface: #ffffff;
+  --input-bg: #ffffff;
+  --surface-raised: #e7eef5;
+  --surface-inset: #f5f8fc;
+  --surface-hover: #e7f0f7;
+  --border: #d6e0e9;
+  --border-strong: #8194a6;
+  --border-hover: #526477;
+  --text: #152536;
+  --text-strong: #152536;
+  --text-secondary: #42576b;
+  --text-muted: #526477;
+  --text-subtle: #5d7083;
+  --info-text: #036b91;
+  --info-bg: #e4f4fb;
+  --info-border: #99cbdf;
+  --success-text: #17643a;
+  --success-bg: #eaf7ef;
+  --success-border: #7cb596;
+  --warning-text: #794e07;
+  --warning-bg: #fff6dc;
+  --warning-border: #c9aa60;
+  --danger-text: #a22a3a;
+  --danger-bg: #fff0f2;
+  --danger-border: #daa6ae;
+  --selected-text: #004e70;
+  --auth-glow: #b9e9f766;
+  --shadow-color: #15253626;
+}
+.theme-toggle { padding-inline: 12px; font-size: .8rem; }
+.theme-settings { margin-bottom: 24px; }
+.theme-settings p { font-size: .85rem; }
+@media (max-width: 760px) {
+  .topbar .theme-toggle { width: 44px; padding: 8px; }
+  .topbar .theme-toggle > span { display: none; }
+  .topbar .topbar-account { gap: 8px; }
+}

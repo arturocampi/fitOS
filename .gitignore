@@ -1,0 +1,23 @@
+**/.env
+**/.env.*
+!**/.env.example
+/backend/vendor/
+/frontend/node_modules/
+/frontend/.nuxt/
+/frontend/.output/
+/frontend/test-results/
+/frontend/playwright-report/
+/backend/storage/**/*.log
+/backend/storage/app/private/*
+/backend/.phpunit.result.cache
+/backend/.phpunit.cache/
+*.sqlite
+*.sqlite-*
+.DS_Store
+/Resumen-de-*.csv
+/body composition*.pdf
+/*.csv
+/*.pdf
+/*.jpg
+/*.jpeg
+/*.png

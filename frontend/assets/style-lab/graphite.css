@@ -1,0 +1,19 @@
+.style-preview[data-preset="graphite"] {
+  --demo-bg: #141416;
+  --demo-panel: #202024;
+  --demo-text: #f5f3fa;
+  --demo-muted: #b4b0bf;
+  --demo-border: #3c3b44;
+  --demo-accent: #c4b5fd;
+  --demo-soft: #342b49;
+  --demo-on-accent: #211536;
+  --demo-input: #17171b;
+  --demo-input-border: #777180;
+  --demo-radius: 4px;
+  --demo-small-radius: 3px;
+  --demo-font: 'Trebuchet MS', ui-sans-serif, system-ui, sans-serif;
+  --demo-heading-font: var(--demo-font);
+  --demo-scheme: dark;
+  --demo-shadow: none;
+  --demo-card-shadow: none;
+}
