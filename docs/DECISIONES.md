@@ -135,3 +135,7 @@ Se elige Dompdf con fuentes locales para producir un PDF real sin servicios exte
 - La API del dashboard devuelve toda la serie del intervalo; en volúmenes grandes haría falta agregación documentada. El selector de vínculo carga las páginas de mediciones del usuario. Se eligió simplicidad para el uso personal inicial.
 - No hay correo de recuperación/verificación, exportación de cuenta ni borrado de cuenta desde la UI. El procedimiento administrativo está en operaciones. No se afirma cumplimiento legal ni certificación WCAG; las pruebas cubren viewport móvil, navegación básica por teclado y semántica de formularios, no una auditoría completa.
 - No hay servidor productivo, TLS, antivirus, backups automatizados ni OCR genérico para otros patrones. La auditoría formal de Fase 1 quedó superada el 2026-11-09. Posteriormente se aprobó Fase 2 y se añadieron verticales e importaciones autorizadas; sus decisiones y evidencias están en la documentación específica.
+
+## Migraciones concurrentes en Vercel
+
+El runtime de contenedores puede arrancar varias instancias a la vez. El backend serializa las migraciones PostgreSQL con un advisory lock adquirido por una conexión directa `DATABASE_URL_UNPOOLED`; así evita colisiones DDL durante el primer arranque. Las peticiones normales usan la URL agrupada `DATABASE_URL`. El bloqueo se libera aunque falle una migración.

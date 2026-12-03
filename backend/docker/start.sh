@@ -4,7 +4,7 @@ set -eu
 fitos_attempt=1
 fitos_max_attempts=30
 
-until php artisan migrate --force; do
+until php docker/migrate.php; do
     if [ "$fitos_attempt" -ge "$fitos_max_attempts" ]; then
         echo "PostgreSQL no estuvo disponible tras $fitos_max_attempts intentos." >&2
         exit 1
