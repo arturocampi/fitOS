@@ -17,7 +17,7 @@ function token() {
   )
 }
 export function createApi(base: string) {
-  const apiBase = base.replace(/\\/+$/, '')
+  const apiBase = base.replace(/[/]+$/, '')
 
   async function csrf() {
     const r = await fetch(`${apiBase}/sanctum/csrf-cookie`, {
