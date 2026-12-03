@@ -17,8 +17,10 @@ function token() {
   )
 }
 export function createApi(base: string) {
+  const apiBase = base.replace(/\\/+$/, '')
+
   async function csrf() {
-    const r = await fetch(`${base}/sanctum/csrf-cookie`, {
+    const r = await fetch(`${apiBase}/sanctum/csrf-cookie`, {
       credentials: 'include',
       headers: { Accept: 'application/json' },
     }).catch(() => { throw new ApiError('No se ha podido conectar. Comprueba la conexión e inténtalo de nuevo.') })
@@ -33,7 +35,7 @@ export function createApi(base: string) {
     if (method !== 'GET') await csrf()
     let response: Response
     try {
-      response = await fetch(`${base}/api/v1${path}`, {
+      response = await fetch(`${apiBase}/api/v1${path}`, {
         method,
         credentials: 'include',
         headers: {
@@ -83,7 +85,7 @@ export function createApi(base: string) {
     await csrf()
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest()
-      xhr.open('POST', `${base}/api/v1/documents`)
+      xhr.open('POST', `${apiBase}/api/v1/documents`)
       xhr.withCredentials = true
       xhr.setRequestHeader('Accept', 'application/json')
       xhr.setRequestHeader('X-XSRF-TOKEN', token())
@@ -119,7 +121,7 @@ export function createApi(base: string) {
     const path = typeof id === 'number' ? `/documents/${id}/download` : id
     let response: Response
     try {
-      response = await fetch(`${base}/api/v1${path}`, { credentials: 'include', headers: { Accept: 'application/pdf, application/json' } })
+      response = await fetch(`${apiBase}/api/v1${path}`, { credentials: 'include', headers: { Accept: 'application/pdf, application/json' } })
     } catch {
       throw new ApiError('No se ha podido conectar. Comprueba la conexión e inténtalo de nuevo.')
     }
