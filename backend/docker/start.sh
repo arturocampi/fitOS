@@ -15,4 +15,4 @@ until php artisan migrate --force; do
     sleep 2
 done
 
-exec php artisan serve --host=0.0.0.0 --port=8000
+exec php artisan serve --host=0.0.0.0 --port="${PORT:-80}"
