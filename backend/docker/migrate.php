@@ -4,6 +4,8 @@ use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 
+require __DIR__.'/../vendor/autoload.php';
+
 $unpooledUrl = getenv('DATABASE_URL_UNPOOLED');
 
 if (is_string($unpooledUrl) && $unpooledUrl !== '') {
