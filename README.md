@@ -162,3 +162,9 @@ E2E requiere ambos servidores levantados y una base de desarrollo/pruebas sin da
 - `docs/01…12`: especificaciones originales; `prompts/`: órdenes de trabajo originales.
 
 Aún no incluye estimación de gasto o déficit, recomendaciones nutricionales, IA, OCR genérico de otros informes, integraciones externas, recuperación de contraseña por correo, exportador completo de cuenta ni despliegue productivo. La biblioteca de alimentos no consulta bases externas ni incluye datos precargados. La analítica de entrenamiento es descriptiva: no prescribe cargas ni modifica rutinas. La prescripción de una rutina sigue separada de las series históricas realizadas. Las estimaciones corporales no son diagnósticos. Los documentos nunca se sirven desde `public/`; no ejecutar `storage:link` para ellos.
+
+## Despliegue inicial en Vercel
+
+El proyecto Vercel conectado usa `vercel.json`: `backend` sirve `/api/*` y `/sanctum/*`; `frontend` sirve el resto. Para el frontend, define `NUXT_PUBLIC_API_BASE=/`. En el backend configura `APP_KEY`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, `SESSION_SECURE_COOKIE=true`, `SANCTUM_STATEFUL_DOMAINS` (host sin esquema) y `FRONTEND_URL` (origen HTTPS), además de las variables de conexión PostgreSQL.
+
+El preview funciona como comprobación del enrutamiento. Para usar cuentas y conservar datos se requiere una base PostgreSQL persistente y almacenamiento privado duradero para documentos. El contenedor actual ejecuta migraciones al arrancar; este despliegue no se considera listo para producción hasta preparar esos recursos y revisar ese proceso.
