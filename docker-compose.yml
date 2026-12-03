@@ -20,6 +20,7 @@ services:
       APP_DEBUG: "false"
       APP_KEY: ${APP_KEY:?Run ./scripts/setup.sh first}
       APP_URL: ${APP_URL:-http://localhost:8000}
+      PORT: 8000
       APP_LOCALE: es
       APP_FALLBACK_LOCALE: es
       DB_CONNECTION: pgsql
