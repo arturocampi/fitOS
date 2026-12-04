@@ -274,6 +274,18 @@ La confirmación serializa por propietario, crea una medición con `source_type:
 
 Otros patrones, imágenes sueltas, PDFs dañados/protegidos y fallos de OCR devuelven 422 con una alternativa de transcripción manual. No se importan altura, sexo, edad, clasificaciones clínicas, recomendaciones, objetivos ni análisis segmentarios. Los archivos temporales se eliminan al terminar y el PDF permanece en almacenamiento privado.
 
+## Cuenta y contraseña
+
+`PATCH /me/account` acepta `name` (texto de hasta 100 caracteres) y/o `email` (correo de hasta 254 caracteres). Debe incluir al menos uno. El nombre se recorta y el correo se recorta y normaliza a minúsculas, como en el registro. Si el correo cambia, exige `current_password` correcto; un correo ocupado devuelve 422. Los cambios de nombre y correo de una misma solicitud son atómicos. El cambio de correo elimina los tokens de recuperación de las direcciones implicadas y reinicia `email_verified_at`; no envía mensajes ni lo marca como verificado.
+
+`PATCH /me/password` exige `current_password`, `password` y `password_confirmation`. La nueva contraseña debe coincidir con la confirmación, ser distinta de la actual y cumplir las mismas reglas del registro: mínimo 12 caracteres, letras y números y máximo 72 bytes. Devuelve 422 si la contraseña actual es incorrecta o no se cumplen las reglas.
+
+Ambas rutas requieren sesión activa y CSRF y comparten cinco solicitudes por minuto y usuario, incluidas las fallidas. Solo modifican al propietario de la sesión y devuelven `{ "data": UserResource }`, sin contraseñas ni tokens. Los identificadores y campos de privilegios no son editables. La contraseña se comprueba sobre la cuenta bloqueada dentro de la transacción, evitando validar contra un hash obsoleto.
+
+Cambiar la contraseña revoca las sesiones y accesos recordados anteriores, elimina tokens de recuperación y renueva la sesión actual y el token CSRF. Solo renueva el acceso recordado del dispositivo actual si traía una cookie válida; no lo activa para una sesión que no lo tenía. El cliente debe aceptar las nuevas cookies y leer el token CSRF actualizado antes de otra escritura. Cambiar solo el nombre o correo conserva las sesiones.
+
+[Interfaz y verificación](34-AJUSTES-CUENTA-SEGURIDAD.md).
+
 ## Informes personales (Fase 3 · Vertical 1)
 
 `GET /reports/summary` devuelve `data` con el informe del usuario autenticado y activo. Acepta `period=week|month` con `reference_date=YYYY-MM-DD`, o `period=custom` con `from` y `to` inclusivos (máximo 92 días). Las fechas se interpretan en la zona del perfil y no pueden ser futuras. No se permite enviar `user_id` ni `owner_id`; un administrador solo obtiene su informe personal.

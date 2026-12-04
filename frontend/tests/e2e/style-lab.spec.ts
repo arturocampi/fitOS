@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { navigate } from './helpers/navigation'
+import { navigate, selectSettingsSection } from './helpers/navigation'
 
 test('Laboratorio de estilos aislado, comparación, densidad y vista móvil sin cambiar el tema ni los datos', async ({ page }) => {
   const errors: string[] = []
@@ -16,6 +16,7 @@ test('Laboratorio de estilos aislado, comparación, densidad y vista móvil sin 
   const writes: string[] = []
   page.on('request', request => { if (!['GET', 'HEAD', 'OPTIONS'].includes(request.method())) writes.push(`${request.method()} ${request.url()}`) })
   await navigate(page, 'Ajustes')
+  await selectSettingsSection(page, 'Apariencia')
   await page.getByRole('link', { name: 'Probar estilos', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Laboratorio de estilos', exact: true })).toBeVisible()
   await expect(page.getByRole('navigation', { name: 'Ruta de navegación' })).toHaveText('FitOS/Ajustes/Laboratorio de estilos')

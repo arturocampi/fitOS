@@ -59,11 +59,13 @@ El procesamiento es local con Poppler, Tesseract y PHP GD, incluidos en Docker. 
 
 Si habías vinculado el PDF a un peso sin importar sus datos, abre **Revisar informe** desde Mi cuerpo, lee el PDF y confirma completar los campos vacíos de la medición vinculada. Se conserva su fecha, peso y demás valores existentes; no se crea otra medición. [Ajustes de históricos, informes y gráfico del diario](docs/23-AJUSTES-HISTORICOS-DIARIO.md).
 
-En **Ajustes** puedes elegir el formato de todas las fechas y personalizar los nombres de comidas importadas. Deja un nombre vacío para recuperar el del CSV. [Preferencias, navegación y gráfico por macros](docs/24-PREFERENCIAS-FECHAS-NAVEGACION.md).
+En **Ajustes → Preferencias personales** puedes elegir el formato de todas las fechas y personalizar los nombres de comidas importadas. Deja un nombre vacío para recuperar el del CSV. [Preferencias, navegación y gráfico por macros](docs/24-PREFERENCIAS-FECHAS-NAVEGACION.md).
 
-En **Ajustes → Probar estilos** puedes comparar cuatro diseños con datos de ejemplo, cambiar la densidad y simular una anchura móvil. Las pruebas afectan solo al laboratorio y puedes guardar la dirección para recuperar una combinación. [Laboratorio de estilos](docs/29-LABORATORIO-ESTILOS.md).
+En **Ajustes → Apariencia → Probar estilos** puedes comparar cuatro diseños con datos de ejemplo, cambiar la densidad y simular una anchura móvil. Las pruebas afectan solo al laboratorio y puedes guardar la dirección para recuperar una combinación. [Laboratorio de estilos](docs/29-LABORATORIO-ESTILOS.md).
 
 El botón de sol/luna de la cabecera permite alternar toda la app entre **FitOS actual (oscuro)** y **Claro esencial (claro)**. También está en **Ajustes → Apariencia**. La preferencia se guarda por cuenta y se recupera al iniciar sesión en otro navegador. [Temas de usuario](docs/30-TEMAS-USUARIO.md).
+
+La navegación de **Ajustes** organiza la configuración en Cuenta, Seguridad, Apariencia, Preferencias personales y Comidas importadas: pestañas horizontales en desktop y un selector compacto en móvil/tablet (hasta 1024 px). Conserva los borradores al alternar apartados y la selección al recargar. En **Cuenta** puedes cambiar tu nombre y correo; el correo exige confirmar la contraseña actual y se utiliza inmediatamente al iniciar sesión. En **Seguridad** puedes cambiar la contraseña: la sesión actual continúa y se revocan las otras sesiones y accesos recordados. [Cuenta, seguridad y comprobaciones](docs/34-AJUSTES-CUENTA-SEGURIDAD.md).
 
 El portal **Administración** permite a las cuentas con rol administrador gestionar roles y activación, consultar el uso documental, elegir el tema predeterminado y revisar un registro de acciones. La primera cuenta se habilita con `docker compose exec backend php artisan fitos:make-admin correo@example.com`, usando el correo de una cuenta existente. Después, recarga la app para ver el acceso en el menú. [Administración, permisos y pruebas](docs/31-PORTAL-ADMINISTRACION.md).
 

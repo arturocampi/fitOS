@@ -1,4 +1,4 @@
-import { navigate } from './helpers/navigation'
+import { navigate, selectSettingsSection } from './helpers/navigation'
 import { test, expect, type Page } from '@playwright/test'
 
 async function january(page: Page) {
@@ -73,13 +73,14 @@ test('Actividad manual persiste pasos, cardio y sueño, con fechas, gráficos y 
   await page.screenshot({ path: test.info().outputPath('activity-sleep.png'), fullPage: true })
 
   await navigate(page, 'Ajustes')
+  await selectSettingsSection(page, 'Preferencias personales')
   await page.getByLabel('Formato de fecha').selectOption('MM/DD/YYYY')
   await page.getByLabel('Unidades', { exact: false }).selectOption('imperial')
   await page.getByRole('button', { name: 'Confirmar cambios de perfil' }).click()
   await expect(page.getByRole('status')).toContainText('Perfil guardado')
   await navigate(page, 'Actividad')
   await january(page)
-  await page.getByRole('tab', { name: 'Cardio', exact: true }).click()
+  await selectSettingsSection(page, 'Cardio')
   await expect(history).toContainText('01/15/2026 18:00')
   await expect(history).toContainText('3,11 mi')
   await history.getByRole('button', { name: 'Editar', exact: true }).click()

@@ -1,4 +1,4 @@
-import { navigate } from './helpers/navigation'
+import { navigate, selectSettingsSection } from './helpers/navigation'
 import { test, expect } from '@playwright/test'
 
 test('Perfil imperial convierte entradas sin cambiar valores canónicos', async ({ page }) => {
@@ -12,6 +12,7 @@ test('Perfil imperial convierte entradas sin cambiar valores canónicos', async 
   await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click()
 
   await navigate(page, 'Ajustes')
+  await selectSettingsSection(page, 'Preferencias personales')
   await page.getByLabel('Unidades').selectOption('imperial')
   await page.getByLabel('Pies').fill('5')
   await page.getByLabel('Pulgadas').fill('11')

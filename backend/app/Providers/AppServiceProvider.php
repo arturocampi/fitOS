@@ -26,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
             ];
         });
         RateLimiter::for('uploads', fn (Request $r) => Limit::perMinute(10)->by($r->user()->id));
+        RateLimiter::for('account', fn (Request $r) => Limit::perMinute(5)->by('account|'.$r->user()->id));
         RateLimiter::for('extractions', fn (Request $r) => Limit::perMinute(3)->by('extraction|'.$r->user()->id));
         RateLimiter::for('reports', fn (Request $r) => Limit::perMinute(10)->by('reports|'.$r->user()->id));
     }

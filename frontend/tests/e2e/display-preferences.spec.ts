@@ -1,4 +1,4 @@
-import { navigate, openNavigation } from './helpers/navigation'
+import { navigate, openNavigation, selectSettingsSection } from './helpers/navigation'
 import { test, expect } from '@playwright/test'
 
 test('Preferencias reales de fechas, nombres CSV, navegación y período Custom', async ({ page }) => {
@@ -35,17 +35,21 @@ test('Preferencias reales de fechas, nombres CSV, navegación y período Custom'
 
   await navigate(page, 'Ajustes')
   await expect(page.locator('.mfp-import-panel')).toHaveCount(0)
+  await selectSettingsSection(page, 'Preferencias personales')
   await page.getByLabel('Formato de fecha').selectOption('MM/DD/YYYY')
   await page.getByLabel('Fecha de nacimiento').fill('05/20/1990')
   await page.getByRole('button', { name: 'Confirmar cambios de perfil' }).click()
   await expect(page.getByRole('status')).toContainText('Perfil guardado')
   const aliases = page.getByRole('region', { name: 'Nombres de comidas importadas' })
+  await selectSettingsSection(page, 'Comidas importadas')
   await aliases.getByLabel('Meal 1', { exact: true }).fill('Mi desayuno')
   await aliases.getByRole('button', { name: 'Guardar nombres de comidas' }).click()
   await expect(aliases.getByRole('status')).toContainText('guardados')
   await page.reload()
+  await selectSettingsSection(page, 'Preferencias personales')
   await expect(page.getByLabel('Formato de fecha')).toHaveValue('MM/DD/YYYY')
   await expect(page.getByLabel('Fecha de nacimiento')).toHaveValue('05/20/1990')
+  await selectSettingsSection(page, 'Comidas importadas')
   await expect(aliases.getByLabel('Meal 1', { exact: true })).toHaveValue('Mi desayuno')
 
   await navigate(page, 'Mi cuerpo')
@@ -91,9 +95,11 @@ test('Preferencias reales de fechas, nombres CSV, navegación y período Custom'
   await expect(page.getByLabel('Hasta (Opcional, inclusive)', { exact: true })).toBeVisible()
 
   await navigate(page, 'Ajustes')
+  await selectSettingsSection(page, 'Comidas importadas')
   await aliases.getByLabel('Meal 1', { exact: true }).fill('')
   await aliases.getByRole('button', { name: 'Guardar nombres de comidas' }).click()
   await expect(aliases.getByRole('status')).toContainText('guardados')
+  await selectSettingsSection(page, 'Preferencias personales')
   await page.getByLabel('Formato de fecha').selectOption('DD/MM/YYYY')
   await page.getByRole('button', { name: 'Confirmar cambios de perfil' }).click()
   await expect(page.getByLabel('Fecha de nacimiento')).toHaveValue('20/05/1990')

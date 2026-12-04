@@ -2,7 +2,7 @@
 
 Fecha: 11/11/2026.
 
-Acceso autenticado desde **Ajustes → Probar estilos**, o directamente en `/style-lab`.
+Acceso autenticado desde **Ajustes → Apariencia → Probar estilos**, o directamente en `/style-lab`.
 
 ## Uso
 

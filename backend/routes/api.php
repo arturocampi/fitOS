@@ -44,6 +44,8 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'active-account'])->group(funct
         Route::get('audit', [\App\Http\Controllers\AdministrationController::class, 'audit']);
     });
     Route::get('me', [AuthController::class, 'me']);
+    Route::patch('me/account', [\App\Http\Controllers\AccountController::class, 'update'])->middleware('throttle:account')->name('account.update');
+    Route::patch('me/password', [\App\Http\Controllers\AccountController::class, 'password'])->middleware('throttle:account')->name('account.password');
     Route::patch('me/profile', [AuthController::class, 'profile']);
     Route::get('me/imported-meal-names', [AuthController::class, 'importedMealNames']);
     Route::post('imports/myfitnesspal/preview', [MyFitnessPalImportController::class, 'preview'])->middleware('throttle:uploads')->name('mfp-import.preview');

@@ -129,6 +129,12 @@ Se añade un informe semanal, mensual o personalizado que reutiliza las reglas e
 
 Se elige Dompdf con fuentes locales para producir un PDF real sin servicios externos. Recursos remotos, PHP y JavaScript incrustados permanecen desactivados; las entradas se escapan. No se añaden tablas ni PDFs permanentes. Las consultas se acotan a 92 días y 5000 registros relacionados, con lectura repetible en PostgreSQL y aislamiento por propietario, también para administradores. [Implementación y evidencia](33-INFORMES-PERSONALES.md).
 
+## Edición de cuenta y seguridad (2026-12-03)
+
+Ajustes incorpora nombre, correo y contraseña mediante operaciones propias autenticadas. Cambiar el correo exige la contraseña actual y se aplica inmediatamente, sin envío de emails. Cambiar la contraseña conserva la sesión actual, renueva su identificador/CSRF y revoca las demás sesiones y cookies recordadas. Solo se conserva el recuerdo del dispositivo que presenta una cookie válida.
+
+Se reutilizan los requisitos del registro y se validan las credenciales sobre la fila bloqueada. Los conflictos concurrentes de correo se convierten en validaciones después del rollback. Las preferencias y permisos se conservan; no se añaden migraciones ni servicios. [Contrato y evidencia](34-AJUSTES-CUENTA-SEGURIDAD.md).
+
 ## Límites y siguientes pasos actuales
 
 - Docker Compose se construyó y arrancó el 2026-11-09 con PostgreSQL, backend y frontend saludables. Un reinicio simultáneo reveló que el backend podía intentar migrar mientras PostgreSQL arrancaba; `docker/start.sh` ahora reintenta durante un máximo de 60 segundos. Se repitió `docker compose restart`: los tres servicios volvieron a estar saludables y los recuentos persistieron.

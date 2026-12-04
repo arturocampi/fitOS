@@ -701,6 +701,54 @@ td:first-child {
 .settings-panel {
   max-width: 640px;
 }
+.settings-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border, #273142);
+  margin-bottom: 24px;
+  padding: 6px 6px 8px;
+}
+.settings-section-picker {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 640px;
+  margin: 0 0 24px;
+}
+.settings-section-picker > label { margin: 0; }
+@media (max-width: 1024px) {
+  .settings-tabs { display: none; }
+  .settings-section-picker { display: flex; }
+}
+.settings-tabs > button {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: var(--text-secondary, #b6c0ce);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.settings-tabs > button:hover {
+  color: var(--text, #f9fafb);
+  background: var(--surface, #111827);
+}
+.settings-tabs > button[aria-selected='true'] {
+  color: var(--color-primary);
+  background: var(--color-primary-surface);
+  box-shadow: inset 0 -2px var(--color-primary);
+}
+#settings-panel-preferences .success-notice {
+  margin-bottom: 20px;
+}
+.credential-settings {
+  margin-bottom: 24px;
+}
+.credential-settings > .success-notice {
+  margin-bottom: 20px;
+}
 .plan-tabs {
   display: flex;
   gap: 10px;

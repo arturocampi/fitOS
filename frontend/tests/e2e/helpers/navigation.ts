@@ -19,3 +19,10 @@ export async function navigate(page: Page, label: string) {
   await link.click()
   await expect(page).toHaveURL(new RegExp(`${path}$`))
 }
+
+export async function selectSettingsSection(page: Page, label: string) {
+  await expect(page.getByRole('heading', { name: 'Ajustes', exact: true })).toBeVisible()
+  const picker = page.getByLabel('Apartado de ajustes', { exact: true })
+  if (await picker.isVisible()) await picker.selectOption({ label })
+  else await page.getByRole('tab', { name: label, exact: true }).click()
+}

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
-import { navigate } from './helpers/navigation'
+import { navigate, selectSettingsSection } from './helpers/navigation'
 
 test('Informes personales: semana, mes, preferencias, PDF real y detección de cambios', async ({ page, browser }, info) => {
   test.setTimeout(90000)
@@ -39,6 +39,7 @@ test('Informes personales: semana, mes, preferencias, PDF real y detección de c
     return { first: first.id }
   })
   await navigate(page, 'Ajustes')
+  await selectSettingsSection(page, 'Preferencias personales')
   await page.getByLabel('Formato de fecha').selectOption('MM/DD/YYYY')
   await page.getByLabel('Unidades', { exact: false }).selectOption('imperial')
   await page.getByRole('button', { name: 'Confirmar cambios de perfil', exact: true }).click()

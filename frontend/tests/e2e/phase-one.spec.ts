@@ -1,4 +1,4 @@
-import { navigate } from './helpers/navigation'
+import { navigate, selectSettingsSection } from './helpers/navigation'
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 test('Flujo real de Fase 1, sesión, CSRF y aislamiento', async ({
@@ -35,6 +35,7 @@ test('Flujo real de Fase 1, sesión, CSRF y aislamiento', async ({
     page.getByText('Tu historia empieza con un registro'),
   ).toBeVisible()
   await navigate(page, 'Ajustes')
+  await selectSettingsSection(page, 'Preferencias personales')
   await page.getByLabel('Altura').fill('180')
   await page
     .getByRole('button', { name: 'Confirmar cambios de perfil' })

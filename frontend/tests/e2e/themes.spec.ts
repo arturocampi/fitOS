@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { navigate } from './helpers/navigation'
+import { navigate, selectSettingsSection } from './helpers/navigation'
 
 async function register(page: Page, email: string) {
   await page.goto('/login')
@@ -47,7 +47,9 @@ test('Temas reales persistidos por cuenta, gráficos, formularios y aislamiento 
     await expect(page.locator('main .loading-state')).toHaveCount(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   }
+  await selectSettingsSection(page, 'Apariencia')
   await expect(page.getByRole('region', { name: 'Apariencia', exact: true })).toContainText('Claro esencial')
+  await selectSettingsSection(page, 'Preferencias personales')
   await page.getByRole('button', { name: 'Confirmar cambios de perfil', exact: true }).click()
   await expect(page.getByRole('status')).toContainText('Perfil guardado')
   expect(await storedTheme()).toBe('light')
